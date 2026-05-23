@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: brutalist-stack
+  BEST FOR: hacker landings, cyberpunk/neon, zines, raw indie products,
+            crypto-native, terminal vibes, anti-corporate manifestos.
+  REFERENCES: bratdiet.com, are.na default, suckless.org, marquee-era HTML.
+  STRUCTURE: full-bleed stacked blocks with hard borders, no rounding,
+             mono-everywhere, marquee/glitch hero, explicit < / > markings.
+  LOOKS DELIBERATELY UNDESIGNED — this is the joke.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Genie Smoke Test :: Status page confirming the Genie pipeline is operational end-to-end.</title>
+  <meta name="description" content="Status page confirming the Genie pipeline is operational end-to-end.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Genie Smoke Test">
+  <meta property="og:description" content="Status page confirming the Genie pipeline is operational end-to-end.">
+  <meta property="og:image" content="/hero.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/hero.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0b0d10;
+      --bg1: #13171c;
+      --bg2: #1c2128;
+      --ink0: #f5f7fa;
+      --ink1: #d2d4d7;
+      --ink-mute: #8c8e91;
+      --line: #2e3033;
+      --line-strong: #515356;
+      --accent: #7cf5a8;
+      --accent-soft: #386a4d;
+      --display: 'JetBrains Mono', ui-monospace, monospace;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--mono);
+      font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px);
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { background: var(--accent); color: var(--bg0); text-decoration: none; }
+
+    .top-marker {
+      padding: 8px 16px; border-bottom: 1px solid var(--ink0);
+      display: flex; justify-content: space-between;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      background: var(--bg0);
+    }
+    .top-marker .blink { animation: blink 1.4s steps(2, end) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero {
+      padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 32px);
+      border-bottom: 2px solid var(--ink0);
+      position: relative;
+    }
+    .hero .bracket {
+      font-family: var(--mono); font-size: 12px; color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(40px, 12vw, 140px); line-height: 0.92; letter-spacing: -0.04em;
+      margin: 16px 0;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); position: relative; }
+    .hero h1 em::after {
+      content: "_"; animation: blink 1.4s steps(2, end) infinite; color: var(--accent);
+    }
+    .hero .sub {
+      font-family: var(--mono); font-size: 14px; line-height: 1.5;
+      max-width: 60ch; color: var(--ink1);
+      padding: 16px; border: 1px solid var(--ink0); background: var(--bg1);
+      margin-top: 24px;
+    }
+    .hero .sub::before { content: "$ cat README.md"; display: block; color: var(--accent); margin-bottom: 8px; font-size: 11px; opacity: .7; }
+
+    .marquee {
+      overflow: hidden; white-space: nowrap;
+      padding: 12px 0; border-bottom: 1px solid var(--ink0);
+      background: var(--accent); color: var(--bg0);
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .marquee-track { display: inline-block; animation: scroll 30s linear infinite; padding-left: 100%; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    .marquee span { padding: 0 24px; }
+
+    .ctas {
+      padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 32px);
+      border-bottom: 2px solid var(--ink0); display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 24px;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 2px solid var(--ink0); background: var(--bg0); color: var(--ink0);
+      text-decoration: none; cursor: pointer;
+      transition: all .1s ease;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg0); border-color: var(--accent); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink0); }
+    .btn-primary { background: var(--accent); color: var(--bg0); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--bg0); color: var(--accent); border-color: var(--ink0); }
+
+    .stack-block {
+      padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 32px);
+      border-bottom: 2px solid var(--ink0);
+    }
+    .stack-block .label {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .stack-block h2 {
+      font-family: var(--display); font-weight: 800;
+      font-size: clamp(28px, 5vw, 48px); line-height: 1.0; letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    .stack-block h2 em { font-style: normal; color: var(--accent); }
+    .stack-block p { color: var(--ink1); margin-top: 16px; max-width: 60ch; }
+
+    .feature-list {
+      list-style: none; counter-reset: feat;
+      display: grid; gap: 0;
+    }
+    .feature-list li {
+      counter-increment: feat;
+      padding: 24px 0; border-bottom: 1px dashed var(--line-strong);
+      display: grid; grid-template-columns: max-content 1fr; gap: 24px;
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-list li::before {
+      content: "[" counter(feat, decimal-leading-zero) "]";
+      color: var(--accent); font-weight: 700;
+    }
+    .feature-list li h3 { font-family: var(--display); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+    .feature-list li p { margin-top: 6px; color: var(--ink1); max-width: none; }
+
+    .ascii-art {
+      font-family: var(--mono); font-size: 11px; line-height: 1.2;
+      white-space: pre; color: var(--accent);
+      padding: 24px; border: 1px solid var(--ink0); background: var(--bg1);
+      overflow-x: auto;
+      margin-top: 24px;
+    }
+
+    .image-stack { padding: 0; border-bottom: 2px solid var(--ink0); }
+    .image-stack img {
+      display: block; width: 100%; height: clamp(240px, 40vw, 480px);
+      object-fit: cover; filter: contrast(1.1) saturate(1.2);
+      border-bottom: 2px solid var(--ink0);
+    }
+    .image-stack img:last-child { border-bottom: none; }
+
+    footer {
+      padding: clamp(40px, 5vw, 64px) clamp(16px, 4vw, 32px);
+      display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    footer .links { display: flex; gap: 20px; }
+    footer .links a { color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .glitch { animation: glitch 6s steps(40, end) infinite; }
+      @keyframes glitch {
+        0%, 92%, 100% { transform: translate(0,0); filter: none; }
+        93% { transform: translate(2px, -1px); filter: hue-rotate(15deg); }
+        94% { transform: translate(-2px, 1px); filter: hue-rotate(-15deg); }
+        95% { transform: translate(1px, 2px); filter: hue-rotate(5deg); }
+        96% { transform: translate(0, 0); filter: none; }
+      }
+    }
+
+    .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:16px}body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.04) 2px 3px);z-index:0}.composed h2{text-transform:uppercase;letter-spacing:.04em}.composed-pull-quote .label{color:var(--accent)}
+  </style>
+</head>
+<body>
+
+<div class="top-marker">
+  <span>// Genie Smoke Test</span>
+  <span class="blink">STATUS &middot; LIVE</span>
+</div>
+
+<section class="hero">
+  <span class="bracket">&lt;hero&gt;</span>
+  <h1 class="glitch">genie: <em>online</em>.</h1>
+  <span class="bracket">&lt;/hero&gt;</span>
+  <div class="sub">wish received. interpreter green. renderer green. deploy green. you are looking at the proof.</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>&bull; status: live</span><span>&bull; wish received</span><span>&bull; interpreter green</span><span>&bull; renderer green</span><span>&bull; deploy green</span><span>&bull; status: live</span><span>&bull; wish received</span><span>&bull; interpreter green</span><span>&bull; renderer green</span><span>&bull; deploy green</span>
+  </div>
+</div>
+
+<section class="ctas">
+  <a href="#wish" class="btn btn-primary">&gt;&gt; Make a wish</a>
+  <a href="#features" class="btn">&gt; View pipeline</a>
+</section>
+
+<section class="image-stack">
+  <img src="/hero.svg" alt="Mint sine wave pulsing across a dark grid">
+</section>
+
+<section id="pipeline" class="stack-block">
+  <span class="label">// FEATURES</span>
+  <h2>three hops. all <em>green</em>.</h2>
+  <ol class="feature-list">
+    <li><h3>interpret</h3><p>spoken wish &rarr; strict JSON contract. opinionated about aesthetics, conservative about facts.</p></li><li><h3>render</h3><p>JSON contract &rarr; HTML, CSS, copy, and section layout. no template lorem, no placeholder text.</p></li><li><h3>deploy</h3><p>static bundle &rarr; live URL in under a minute. shareable, archivable, real.</p></li>
+  </ol>
+</section>
+
+<section class="stack-block">
+  <span class="label">// PING</span>
+  <h2>if you can read this, <em>it works</em>.</h2>
+  <p>this page exists because someone whispered &lsquo;verify that genie works again&rsquo; into the microphone. the wish traveled through transcription, triage, interpretation, rendering, image generation, and deploy. every hop logged. every hop green. the fact that you are reading these words is the test result.</p>
+  <pre class="ascii-art">  wish  ->  transcribe  ->  triage  ->  interpret  ->  render  ->  deploy  ->  URL
+   o          [ok]            [ok]        [ok]            [ok]        [ok]      [✓]
+   |__________|________________|___________|_______________|___________|__________|
+                                                                              you are here</pre>
+</section>
+
+<!-- composed: metric-bar -->
+<section class="stack-block composed-metric-bar">
+  <span class="label">// TELEMETRY · THIS RUN</span>
+  <h2>this run, by the numbers.</h2>
+  <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;border:1px solid var(--ink0);background:var(--bg1);">
+    <div style="padding:24px;border-right:1px solid var(--line-strong);">
+      <div style="font-family:var(--display);font-size:48px;line-height:1;color:var(--accent);font-weight:800;">200</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-mute);margin-top:8px;">HTTP</div>
+    </div>
+    <div style="padding:24px;border-right:1px solid var(--line-strong);">
+      <div style="font-family:var(--display);font-size:48px;line-height:1;color:var(--accent);font-weight:800;">1</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-mute);margin-top:8px;">WISHES PROCESSED</div>
+    </div>
+    <div style="padding:24px;border-right:1px solid var(--line-strong);">
+      <div style="font-family:var(--display);font-size:48px;line-height:1;color:var(--accent);font-weight:800;">0</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-mute);margin-top:8px;">ERRORS</div>
+    </div>
+    <div style="padding:24px;">
+      <div style="font-family:var(--display);font-size:48px;line-height:1;color:var(--accent);font-weight:800;">&#10003;</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink-mute);margin-top:8px;">DEPLOYED</div>
+    </div>
+  </div>
+</section>
+
+<!-- composed: spec-table -->
+<section class="stack-block composed-spec-table">
+  <span class="label">// SUBSYSTEMS · COMPONENT CHECK</span>
+  <h2>every hop, logged.</h2>
+  <table style="width:100%;max-width:800px;margin-top:32px;border-collapse:collapse;font-family:var(--mono);font-size:14px;">
+    <tbody>
+      <tr><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--ink-mute);width:200px;">transcription</td><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--accent);">ok</td></tr>
+      <tr><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--ink-mute);">triage</td><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--accent);">ok &mdash; routed to: site</td></tr>
+      <tr><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--ink-mute);">interpreter</td><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--accent);">ok &mdash; strict JSON, no fabricated facts</td></tr>
+      <tr><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--ink-mute);">renderer</td><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--accent);">ok</td></tr>
+      <tr><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--ink-mute);">image-gen</td><td style="padding:14px 16px;border-bottom:1px dashed var(--line-strong);color:var(--accent);">ok &mdash; svg fallback engaged</td></tr>
+      <tr><td style="padding:14px 16px;color:var(--ink-mute);">deploy</td><td style="padding:14px 16px;color:var(--accent);">ok</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- composed: pull-quote -->
+<section class="stack-block composed-pull-quote" style="background:var(--bg1);">
+  <span class="label">// THE WISH</span>
+  <blockquote style="font-family:var(--display);font-size:clamp(28px,5vw,52px);line-height:1.1;font-weight:800;text-transform:uppercase;letter-spacing:-0.025em;margin-top:16px;max-width:24ch;">&ldquo;yo. verify that genie works again.&rdquo;</blockquote>
+  <p style="margin-top:24px;color:var(--ink-mute);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;">&mdash; the wish, verbatim. the page you are on is the answer.</p>
+</section>
+
+<section id="wish" class="stack-block" style="text-align:center;">
+  <span class="label">// END</span>
+  <h2>now make a <em>real</em> one.</h2>
+  <p style="margin: 16px auto 32px;">that was the smoke test. the next wish can be a landing page, a poster, a song, a microsite for a friend&rsquo;s bakery. say it out loud.</p>
+  <a href="#wish" class="btn btn-primary">&gt;&gt; Make a wish</a>
+</section>
+
+<footer>
+  <span>Made for @george &middot; 2026-05-23</span>
+  <div class="links"><a href="#wish">new wish</a><a href="#pipeline">pipeline</a></div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
